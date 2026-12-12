@@ -1,0 +1,5 @@
+$ErrorActionPreference = 'Stop'
+Write-Host 'Open two terminals in the repository root.'
+Write-Host 'Terminal 1: cd backend; py -m uvicorn app.main:app --reload'
+Write-Host 'Terminal 2: cd frontend; npm.cmd run dev'
+Write-Host 'The dashboard runs without the backend; backend provides /api/health.'

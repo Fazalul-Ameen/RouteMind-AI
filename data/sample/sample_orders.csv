@@ -1,0 +1,4 @@
+order_id,customer_name,latitude,longitude,demand_kg,window_start,window_end,status
+SYN-001,Synthetic Customer A,12.9716,77.5946,12,09:00,12:00,pending
+SYN-002,Synthetic Customer B,12.9352,77.6245,8,10:00,14:00,pending
+SYN-003,Synthetic Customer C,12.9980,77.5500,15,13:00,17:00,pending

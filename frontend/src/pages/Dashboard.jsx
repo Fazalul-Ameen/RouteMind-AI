@@ -1,0 +1,31 @@
+import { ArrowDownRight, ArrowUpRight, Clock3, PackageCheck, ShieldAlert, Truck } from 'lucide-react';
+import StatCard from '../components/StatCard.jsx';
+
+const orders = [
+  { id: 'SYN-001', location: 'Central district', window: '09:00 – 12:00', status: 'On schedule', tone: 'good' },
+  { id: 'SYN-002', location: 'East district', window: '10:00 – 14:00', status: 'Monitor', tone: 'watch' },
+  { id: 'SYN-003', location: 'North district', window: '13:00 – 17:00', status: 'On schedule', tone: 'good' },
+];
+
+export default function Dashboard() {
+  return <div className="dashboard" id="overview">
+    <header className="topbar"><div className="crumb">Workspace <span>/</span> Overview</div><div className="topbar-right"><span className="today"><span /> Demo workspace</span><div className="top-avatar">RM</div></div></header>
+    <section className="page-heading"><div><div className="eyebrow">MONDAY, 24 JUNE 2024 <span className="heading-line" /></div><h1>Good morning, team <span>✳</span></h1><p className="subtitle">Here’s your logistics operations at a glance.</p></div><button className="primary-button" type="button"><Truck size={17} /> View operations</button></section>
+    <section className="stats-grid" aria-label="Operations summary">
+      <StatCard label="Active deliveries" value="24" detail={<><span className="positive"><ArrowUpRight size={14} /> 8.2%</span> vs. yesterday</>} icon={PackageCheck} />
+      <StatCard label="On-time rate" value="96.4%" detail={<><span className="positive"><ArrowUpRight size={14} /> 2.1%</span> this week</>} icon={Clock3} tone="blue" />
+      <StatCard label="Risk alerts" value="03" detail={<><span className="neutral">Needs review</span> across 2 routes</>} icon={ShieldAlert} tone="amber" />
+      <StatCard label="Fleet in motion" value="12 / 16" detail={<><span className="muted">4 vehicles idle</span></>} icon={Truck} tone="violet" />
+    </section>
+    <section className="content-grid">
+      <article className="panel delivery-panel"><div className="panel-heading"><div><div className="panel-kicker">LIVE OVERVIEW</div><h2>Delivery performance</h2></div><button className="select-button" type="button">Today <span>⌄</span></button></div>
+        <div className="chart-summary"><strong>1,284</strong><span>deliveries completed</span><span className="positive chart-change"><ArrowUpRight size={14} /> 12.8%</span></div>
+        <div className="chart" role="img" aria-label="Illustrative delivery activity chart"><div className="chart-y"><span>400</span><span>300</span><span>200</span><span>100</span><span>0</span></div><div className="chart-area"><div className="grid-line g1"/><div className="grid-line g2"/><div className="grid-line g3"/><div className="grid-line g4"/><svg viewBox="0 0 680 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#2e9b6d" stopOpacity=".20"/><stop offset="100%" stopColor="#2e9b6d" stopOpacity="0"/></linearGradient></defs><path d="M0 145 C35 137 45 140 80 116 S128 123 160 103 S207 118 240 88 S284 99 320 77 S370 88 400 58 S445 78 480 48 S525 62 560 32 S605 54 640 22 S665 30 680 12 L680 190 L0 190Z" fill="url(#areaFill)"/><path d="M0 145 C35 137 45 140 80 116 S128 123 160 103 S207 118 240 88 S284 99 320 77 S370 88 400 58 S445 78 480 48 S525 62 560 32 S605 54 640 22 S665 30 680 12" fill="none" stroke="#278b62" strokeWidth="3" vectorEffect="non-scaling-stroke" strokeLinecap="round"/></svg><div className="chart-x"><span>6 AM</span><span>8 AM</span><span>10 AM</span><span>12 PM</span><span>2 PM</span><span>4 PM</span><span>6 PM</span></div></div></div>
+        <div className="chart-legend"><span><i className="legend-green" /> Completed deliveries</span><span><i className="legend-dash" /> Daily target</span></div>
+      </article>
+      <article className="panel fleet-panel"><div className="panel-heading"><div><div className="panel-kicker">FLEET STATUS</div><h2>Vehicles on the move</h2></div><button className="more-button" aria-label="More fleet options">···</button></div><div className="fleet-count"><strong>12</strong><span>of 16 vehicles active</span></div><div className="fleet-bar"><span /></div><div className="fleet-legend"><span><i className="dot-active" />Active <b>12</b></span><span><i className="dot-idle" />Idle <b>4</b></span></div><div className="fleet-map" aria-label="Illustrative route map preview"><div className="map-grid"/><svg viewBox="0 0 300 135" preserveAspectRatio="none" aria-hidden="true"><path d="M-5 108 C50 80 62 119 106 78 S160 93 184 54 S238 72 305 22"/><path className="route-secondary" d="M7 27 C73 44 70 90 130 100 S204 67 290 112"/></svg><span className="map-pin pin-one">1</span><span className="map-pin pin-two">2</span><span className="map-pin pin-three">3</span><span className="map-label">CENTRAL HUB</span></div><div className="map-caption"><span><i /> Route network preview</span><button type="button">Explore map <ArrowUpRight size={13} /></button></div></article>
+    </section>
+    <section className="panel orders-panel"><div className="panel-heading"><div><div className="panel-kicker">ORDER ACTIVITY</div><h2>Recent deliveries <span className="demo-tag">SYNTHETIC DEMO</span></h2></div><button className="text-button" type="button">View all orders <ArrowUpRight size={14} /></button></div><div className="table-wrap"><table><thead><tr><th>ORDER ID</th><th>DESTINATION</th><th>DELIVERY WINDOW</th><th>STATUS</th><th /></tr></thead><tbody>{orders.map(order => <tr key={order.id}><td><span className="order-id"><span className="package-icon"><PackageCheck size={15}/></span>{order.id}</span></td><td>{order.location}</td><td className="window"><Clock3 size={14}/>{order.window}</td><td><span className={`status-pill ${order.tone}`}><i />{order.status}</span></td><td><button className="row-more" aria-label={`Options for ${order.id}`}>···</button></td></tr>)}</tbody></table></div><div className="orders-footer">Showing <b>3</b> sample orders <span>All records are synthetic and for UI demonstration only.</span></div></section>
+    <footer className="page-footer"><span>RouteMind AI <b>·</b> Starter dashboard</span><span><ArrowDownRight size={13} /> Illustrative interface values</span></footer>
+  </div>;
+}
